@@ -1265,6 +1265,8 @@ html, body {
 .crisis-banner strong { font-size: 13px; color: var(--red-on-pale); display: block; margin-bottom: 4px; }
 .crisis-banner span   { font-size: 12px; color: var(--red-soft-on-pale); line-height: 1.6; }
 
+.result-crisis-panel { margin-bottom: 16px; }
+
 /* ── ALERT SCREEN ── */
 .alert-header { background: var(--red-dark); padding: 24px 20px; color: #fff; }
 .alert-header .header-row h2 { font-family: 'Lora', serif; font-size: 20px; color: #FDF3DC; }

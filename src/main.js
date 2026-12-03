@@ -3,7 +3,7 @@
    ═══════════════════════════════════════════ */
 
 import { LANGUAGES, DEFAULT_LANG } from './data/languages.js';
-import { EPDS_QUESTIONS, calculateScore, getScoreCategory, getScoreColor } from './data/questions.js';
+import { EPDS_QUESTIONS, calculateScore, getScoreCategory, getScoreColor, SCORE_THRESHOLDS, isQ10Crisis } from './data/questions.js';
 import { RESOURCES } from './data/resources.js';
 import { PUBLIC_HOSPITALS } from './data/hospitals.js';
 
@@ -43,6 +43,7 @@ let state = {
   L: LANGUAGES[DEFAULT_LANG],
   currentQuestion: 0,
   answers: new Array(10).fill(null),
+  resultSaved: false, // in-memory only — deliberately NOT in saveState()'s persisted subset; see showResults()
   moodHistory: [],
   userName: 'Mama',
   userBirthday: null,     // ISO date string 'YYYY-MM-DD', optional — never required to use the app
@@ -103,10 +104,63 @@ function applyAppBackground() {
 
 // ── Init ───────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
-  loadSavedState();
-  renderApp();
+  try {
+    loadSavedState();
+    renderApp();
+  } catch (e) {
+    console.error('Mama Minds failed to render:', e);
+    showRecoveryScreen();
+  }
   registerServiceWorker();
 });
+
+// Last-resort fallback if rendering throws for any reason not already
+// caught and cleaned at load time — previously this left a fully blank
+// page with no way back except manually clearing site data.
+function showRecoveryScreen() {
+  const root = document.getElementById('root');
+  if (!root) return;
+  root.innerHTML = `
+    <div style="min-height:100vh; display:flex; flex-direction:column; align-items:center;
+      justify-content:center; padding:32px 24px; text-align:center; font-family:sans-serif;
+      background:#F5E6D3; color:#5C2E0A;">
+      <p style="font-size:16px; font-weight:600; margin-bottom:10px;">Something went wrong loading Mama Minds.</p>
+      <p style="font-size:14px; color:#8B4513; margin-bottom:24px; max-width:320px;">
+        This usually means some saved data on this device got corrupted. Resetting will clear what's
+        stored here and start fresh — your check-ins and contacts can't be recovered otherwise.
+      </p>
+      <button id="recovery-reset-btn" style="width:100%; max-width:280px; padding:13px; border-radius:12px;
+        border:none; background:#8B4513; color:#fff; font-size:14px; font-weight:500; cursor:pointer;">
+        Reset and start fresh
+      </button>
+    </div>`;
+  const btn = document.getElementById('recovery-reset-btn');
+  if (btn) btn.onclick = () => { localStorage.clear(); location.reload(); };
+}
+
+// A single bad entry (null, a score outside 0-30, an unparsable date) used
+// to throw inside buildHomeScreen()/buildProfileScreen() with no catch
+// anywhere above it, blanking the entire app with no way back short of
+// clearing site data. This strips anything malformed at load time instead
+// of trusting whatever was in storage, and the caller re-saves the
+// cleaned result so the bad entry doesn't just keep coming back.
+function sanitizeScoreHistory(list) {
+  if (!Array.isArray(list)) return [];
+  return list.filter(e =>
+    e && typeof e === 'object' &&
+    typeof e.score === 'number' && Number.isFinite(e.score) && e.score >= 0 && e.score <= 30 &&
+    typeof e.date === 'string' && !Number.isNaN(new Date(e.date).getTime())
+  );
+}
+
+function sanitizeMoodHistory(list) {
+  if (!Array.isArray(list)) return [];
+  return list.filter(e =>
+    e && typeof e === 'object' &&
+    typeof e.mood === 'number' && Number.isFinite(e.mood) && e.mood >= 0 && e.mood <= 3 &&
+    typeof e.date === 'string' && !Number.isNaN(new Date(e.date).getTime())
+  );
+}
 
 function loadSavedState() {
   try {
@@ -127,6 +181,17 @@ function loadSavedState() {
         }];
       }
       delete state.lastScore;
+
+      const cleanedScores = sanitizeScoreHistory(state.scoreHistory);
+      const cleanedMoods = sanitizeMoodHistory(state.moodHistory);
+      const hadCorruption = cleanedScores.length !== (state.scoreHistory || []).length ||
+        cleanedMoods.length !== (state.moodHistory || []).length;
+      state.scoreHistory = cleanedScores;
+      state.moodHistory = cleanedMoods;
+      if (hadCorruption) {
+        console.warn('Dropped malformed score/mood history entries from saved state');
+        saveState();
+      }
     }
   } catch (e) {
     console.warn('Could not load saved state');
@@ -564,7 +629,7 @@ function buildHomeScreen() {
     <div class="hero-row">
       <div>
         <div class="greeting">${getTimeGreeting()}</div>
-        <div class="hero-name" id="hero-name">${state.userName}</div>
+        <div class="hero-name" id="hero-name">${escapeHtml(state.userName)}</div>
       </div>
       <div class="hero-badges">
         <button class="theme-toggle-btn" onclick="toggleTheme()" id="theme-toggle"
@@ -759,6 +824,25 @@ function buildResultScreen() {
     <div class="result-category" id="result-category">—</div>
   </div>
   <div class="scroll-body result-body">
+    <div class="result-crisis-panel" id="result-crisis-panel" style="display:none">
+      <div class="crisis-banner">
+        <strong>${L.crisis_panel_title}</strong>
+        <span>${L.crisis_panel_message}</span>
+      </div>
+      <div class="hotline-card">
+        <div class="hotline-name">SADAG (SA Depression &amp; Anxiety Group)</div>
+        <div class="hotline-number">0800 21 22 23</div>
+        <div class="hotline-desc">${L.crisis_panel_sadag_desc}</div>
+      </div>
+      <div class="hotline-card">
+        <div class="hotline-name">Lifeline South Africa</div>
+        <div class="hotline-number">0861 322 322</div>
+      </div>
+      <div class="hotline-card" style="background:var(--bg-soft)">
+        <div class="hotline-name" style="color:var(--text-main)">${L.crisis_panel_emergency_label}</div>
+        <div class="hotline-number" style="color:var(--red-on-pale)">10177 / 10111</div>
+      </div>
+    </div>
     <div class="result-card">
       <h3>${L.result_means}</h3>
       <p id="result-meaning"></p>
@@ -1162,8 +1246,12 @@ function buildAlertScreen() {
 const DEFAULT_CONTACTS = [
   { id: 'chw', section: 'providers', initials: 'HW', avatarClass: 'av-blue', name: 'Sister Nomvula (CHW)', roleKey: 'contact_role_chw', channel: 'whatsapp', checked: false, phone: '', countryCode: '+27', editable: false },
   { id: 'clinic', section: 'providers', initials: 'CL', avatarClass: 'av-rose', name: '', roleKey: 'contact_role_maternity', channel: 'sms', checked: false, phone: '', countryCode: '+27', editable: 'hospital' },
-  { id: 'mother', section: 'loved_ones', avatarClass: 'av-green', name: 'Mama Khumalo', channel: 'whatsapp', checked: true, phone: '', countryCode: '+27', editable: true },
-  { id: 'partner', section: 'loved_ones', avatarClass: 'av-gold', name: 'Thabo Sithole', channel: 'sms', checked: true, phone: '', countryCode: '+27', editable: true },
+  // Empty and unchecked by default — these used to ship with example names
+  // ("Mama Khumalo", "Thabo Sithole") pre-ticked as recipients, which could
+  // read as if a new user's real contacts had somehow already been filled
+  // in. Nothing to alert until someone actually adds a real contact here.
+  { id: 'mother', section: 'loved_ones', avatarClass: 'av-green', name: '', channel: 'whatsapp', checked: false, phone: '', countryCode: '+27', editable: true },
+  { id: 'partner', section: 'loved_ones', avatarClass: 'av-gold', name: '', channel: 'sms', checked: false, phone: '', countryCode: '+27', editable: true },
 ];
 const NEW_CONTACT_AVATAR_CLASSES = ['av-green', 'av-gold', 'av-rose', 'av-blue'];
 
@@ -1492,7 +1580,7 @@ function buildProfileScreen() {
       <button class="back-btn" onclick="showScreen('screen-home')">${iconBack('var(--terra-text)')}</button>
     </div>
     <div class="profile-avatar" id="profile-avatar">${buildAvatar(state.userName)}</div>
-    <div class="profile-name" id="profile-name">${state.userName}</div>
+    <div class="profile-name" id="profile-name">${escapeHtml(state.userName)}</div>
     <div class="profile-sub">${L.member_since_label}${state.memberSince ? ' ' + formatMemberSince(state.memberSince) : ''}</div>
   </div>
   <div class="scroll-body profile-body">
@@ -1757,7 +1845,7 @@ function buildAvatar(name) {
   return `<svg viewBox="0 0 64 64" width="64" height="64">
     <circle cx="32" cy="32" r="32" fill="${color}"/>
     <text x="32" y="33" text-anchor="middle" dominant-baseline="central"
-      font-family="Lora, serif" font-size="${initials.length > 1 ? 22 : 26}" font-weight="600" fill="#fff">${initials}</text>
+      font-family="Lora, serif" font-size="${initials.length > 1 ? 22 : 26}" font-weight="600" fill="#fff">${escapeHtml(initials)}</text>
   </svg>`;
 }
 
@@ -1915,31 +2003,48 @@ window.prevQuestion = function() {
 window.resetAssessment = function() {
   state.currentQuestion = 0;
   state.answers = new Array(10).fill(null);
+  state.resultSaved = false; // a retake is a genuinely new assessment — the next showResults() must save
   showScreen('screen-assess');
 };
 
 function showResults() {
   const score = calculateScore(state.answers);
-  const category = getScoreCategory(score);
-  const color = getScoreColor(score);
   const L = state.L;
 
-  state.scoreHistory.push({
-    score,
-    date: new Date().toISOString(),
-    postpartumRange: state.postpartumRange,
-  });
-  if (state.scoreHistory.length > 10) {
-    state.scoreHistory = state.scoreHistory.slice(-10);
+  // Any non-"Never" Q10 answer forces high-concern treatment and the
+  // crisis panel regardless of total score — the real score is still
+  // shown, just never used to downgrade this. See isQ10Crisis() in
+  // data/questions.js for the (unit-tested) logic itself.
+  const isCrisis = isQ10Crisis(state.answers);
+  const category = isCrisis ? 'high' : getScoreCategory(score);
+  const color = isCrisis ? SCORE_THRESHOLDS.high.color : getScoreColor(score);
+
+  // showResults() runs on every tap of "See my results" — including a
+  // repeat tap after going back, or viewing the same result again — but
+  // the assessment was only actually completed once. state.resultSaved is
+  // an in-memory-only flag (never persisted — see saveState()) so a
+  // reload always allows a genuinely new result to save; it's reset
+  // whenever screen-assess is (re)entered, in showScreen().
+  if (!state.resultSaved) {
+    state.scoreHistory.push({
+      score,
+      date: new Date().toISOString(),
+      postpartumRange: state.postpartumRange,
+    });
+    if (state.scoreHistory.length > 10) {
+      state.scoreHistory = state.scoreHistory.slice(-10);
+    }
+    state.resultSaved = true;
+    saveState();
+    refreshAllScoreSections();
   }
-  saveState();
-  refreshAllScoreSections();
 
   const headerEl   = document.getElementById('result-header');
   const scoreEl    = document.getElementById('result-score');
   const categoryEl = document.getElementById('result-category');
   const meaningEl  = document.getElementById('result-meaning');
   const stepsEl    = document.getElementById('result-steps-text');
+  const crisisPanel = document.getElementById('result-crisis-panel');
 
   if (headerEl)   headerEl.style.background = color;
   if (scoreEl)    scoreEl.textContent = score;
@@ -1947,6 +2052,8 @@ function showResults() {
 
   if (meaningEl)  meaningEl.textContent = (L.result_meanings || {})[category] || '';
   if (stepsEl)    stepsEl.textContent = (L.result_steps_text || {})[category] || '';
+
+  if (crisisPanel) crisisPanel.style.display = isCrisis ? 'block' : 'none';
 
   const disclaimerEl = document.getElementById('result-disclaimer');
   if (disclaimerEl) disclaimerEl.textContent = L.epds_disclaimer || '';

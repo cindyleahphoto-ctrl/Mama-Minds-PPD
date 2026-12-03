@@ -3,7 +3,7 @@
 // any precached asset) — the fetch handler below is cache-first, so a
 // stale CACHE_NAME means returning visitors (and installed PWA users
 // especially) keep getting old code indefinitely, never the new deploy.
-const CACHE_NAME = 'mama-minds-v4';
+const CACHE_NAME = 'mama-minds-v7';
 const ASSETS = [
   './',
   './index.html',
@@ -38,6 +38,14 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
+  // Cross-origin requests (GoatCounter's count.js, Google Fonts) go
+  // straight to the network every time and are never cached here — this
+  // worker caching a third-party script means a stale or tampered version
+  // of it could keep running offline indefinitely, same risk the
+  // CACHE_NAME bump above exists to avoid for our own code.
+  const isSameOrigin = new URL(event.request.url).origin === self.location.origin;
+  if (!isSameOrigin) return;
+
   event.respondWith(
     caches.match(event.request).then(cached => {
       if (cached) return cached;
