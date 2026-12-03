@@ -16,11 +16,19 @@ Mama Minds exists to fill that gap. A quiet, private space to check in on how yo
 
 ## What it does
 
-- **EPDS Assessment** — the Edinburgh Postnatal Depression Scale, a clinically validated 10-question check-in that helps you understand your wellbeing, with guidance based on your results
+- **EPDS Assessment** — the Edinburgh Postnatal Depression Scale, a clinically validated 10-question check-in that helps you understand your wellbeing, with guidance based on your results. If your answers to the question about thoughts of harming yourself suggest you might need support right now, the app always shows you help and hotline numbers immediately — regardless of what your overall score comes out to.
 - **Daily mood tracking** — quick check-ins to notice how you're feeling over time, without judgement
 - **Resources** — offline articles on understanding postpartum depression, coping strategies, family support, helplines, and how to talk to a healthcare provider — available even without internet
-- **Support network alerts** — a fast way to reach a healthcare worker or loved one when you need backup
+- **Support network alerts** — opens a message to a healthcare worker or loved one in your own phone's SMS or WhatsApp app, pre-filled and ready to send — you still tap send there
+- **Available in 12 languages** — English and South Africa's other 10 official languages, plus Kiswahili
 - **Works offline** — install it on your home screen once, and it stays with you without needing a connection
+
+---
+
+## What's not here yet
+
+- The Community tab shows sample stories so you can see how it will work — posting your own story isn't live yet
+- There's no way yet for the project team to add new Resources articles or moderate Community posts from within the app
 
 ---
 

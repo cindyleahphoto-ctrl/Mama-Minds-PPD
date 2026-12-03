@@ -163,3 +163,15 @@ export function calculateScore(answers) {
     return total + EPDS_QUESTIONS[qIndex].scores[answerIndex];
   }, 0);
 }
+
+// Q10 ("the thought of harming myself has occurred to me") can't be left to
+// the total score alone — someone could answer anything but "Never" here
+// and still land a low TOTAL if every other answer was 0, which must never
+// read as low concern. True for any non-"Never" answer (index > 0), not
+// just the most severe one. Pulled out as its own pure function (rather
+// than inline in main.js's showResults()) specifically so it has one place
+// to be unit-tested from — see scripts/check-scoring.mjs.
+export function isQ10Crisis(answers) {
+  const q10Answer = answers[9];
+  return typeof q10Answer === 'number' && q10Answer > 0;
+}

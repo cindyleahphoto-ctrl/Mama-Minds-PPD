@@ -139,7 +139,11 @@ export const LANGUAGES = {
     resources_search_placeholder: 'Search resources...',
     resources_no_results: 'No resources found for that search.',
     onboard_birthday_question: 'When is your birthday?',
-    onboard_birthday_required_hint: 'Please add a date, or tap Skip.'
+    onboard_birthday_required_hint: 'Please add a date, or tap Skip.',
+    crisis_panel_title: 'You\'re not alone — help is available right now',
+    crisis_panel_message: 'Your answers suggest you may be having thoughts of harming yourself. Please reach out to one of these free helplines, or use the button below to alert someone who cares about you.',
+    crisis_panel_sadag_desc: 'Free · 24 hours · All languages',
+    crisis_panel_emergency_label: 'Emergency services'
   },
 
   zu: {
@@ -276,7 +280,11 @@ export const LANGUAGES = {
     resources_search_placeholder: 'Sesha izinsiza...',
     resources_no_results: 'Azikho izinsiza ezitholakele kuloluhlobo lokusesha.',
     onboard_birthday_question: 'Ubelethwe nini?',
-    onboard_birthday_required_hint: 'Sicela ufake usuku, noma uthepha u-Yeqa.'
+    onboard_birthday_required_hint: 'Sicela ufake usuku, noma uthepha u-Yeqa.',
+    crisis_panel_title: 'Awuwedwa — usizo lukhona khona manje',
+    crisis_panel_message: 'Izimpendulo zakho zibonisa ukuthi ungase ube nemicabango yokuzilimaza. Sicela uthinte elinye lalezi zinombolo zikasizo zamahhala, noma usebenzise inkinombho engezansi ukuze waxwayise umuntu okunakekelayo.',
+    crisis_panel_sadag_desc: 'Mahhala · amahora angu-24 · zonke izilimi',
+    crisis_panel_emergency_label: 'Izinsiza eziphuthumayo'
   },
 
   xh: {
@@ -413,7 +421,11 @@ export const LANGUAGES = {
     resources_search_placeholder: 'Khangela izixhobo...',
     resources_no_results: 'Azikho izinto zifunyenwe kolu khangelo.',
     onboard_birthday_question: 'Wazalwa nini?',
-    onboard_birthday_required_hint: 'Nceda ufake umhla, okanye ucofe u-Tsiba.'
+    onboard_birthday_required_hint: 'Nceda ufake umhla, okanye ucofe u-Tsiba.',
+    crisis_panel_title: 'Awuwedwa — uncedo lukhona ngoku',
+    crisis_panel_message: 'Iimpendulo zakho zibonisa ukuba usenokuba nezicinga zokuzenzakalisa. Nceda uqhagamshelane nenye yezi nombolo zoncedo zamahhala, okanye usebenzise iqhosha ngezantsi ukuxwayisa umntu okhathalayo ngawe.',
+    crisis_panel_sadag_desc: 'Mahhala · iiyure ezingama-24 · zonke iilwimi',
+    crisis_panel_emergency_label: 'Iinkonzo zongxamiseko'
   },
 
   af: {
@@ -550,7 +562,11 @@ export const LANGUAGES = {
     resources_search_placeholder: 'Deursoek hulpbronne...',
     resources_no_results: 'Geen hulpbronne gevind vir daardie soektog nie.',
     onboard_birthday_question: 'Wanneer is jou verjaarsdag?',
-    onboard_birthday_required_hint: 'Voeg asseblief \'n datum by, of tik Slaan oor.'
+    onboard_birthday_required_hint: 'Voeg asseblief \'n datum by, of tik Slaan oor.',
+    crisis_panel_title: 'Jy is nie alleen nie — hulp is nou beskikbaar',
+    crisis_panel_message: 'Jou antwoorde dui daarop dat jy dalk gedagtes het om jouself seer te maak. Kontak asseblief een van hierdie gratis hulplyne, of gebruik die knoppie hieronder om iemand wat omgee te waarsku.',
+    crisis_panel_sadag_desc: 'Gratis · 24 uur · alle tale',
+    crisis_panel_emergency_label: 'Nooddienste'
   },
 
   st: {
@@ -687,7 +703,11 @@ export const LANGUAGES = {
     resources_search_placeholder: 'Batla lisebelisoa...',
     resources_no_results: 'Ha ho na lisebelisoa tse fumanehileng bakeng sa patlisiso eo.',
     onboard_birthday_question: 'Letsatsi la hau la tswalo ke neng?',
-    onboard_birthday_required_hint: 'Ka kopo kenya letsatsi, kapa u tobetse Tlola.'
+    onboard_birthday_required_hint: 'Ka kopo kenya letsatsi, kapa u tobetse Tlola.',
+    crisis_panel_title: 'Ha o mong — thuso e teng hona jwale',
+    crisis_panel_message: 'Dikarabo tsa hau di bontsha hore o ka be o na le menahano ya ho itlhokofatsa. Ka kopo ikopanye le e nngwe ya dinomoro tsena tsa thuso tsa mahala, kapa o sebedise konopo e ka tlase ho tsebisa motho ya o hlokomelang.',
+    crisis_panel_sadag_desc: 'Mahala · dihora tse 24 · dipuo tsohle',
+    crisis_panel_emergency_label: 'Ditshebeletso tsa tshohanyetso'
   },
 
   tn: {
@@ -824,7 +844,11 @@ export const LANGUAGES = {
     resources_search_placeholder: 'Batla didirisiwa...',
     resources_no_results: 'Ga go na didirisiwa tse di fitlhetsweng mo patlisisong eo.',
     onboard_birthday_question: 'Letsatsi la gago la matsalo ke leng?',
-    onboard_birthday_required_hint: 'Tsweetswee tsenya letlha, kgotsa o tobetse Tlola.'
+    onboard_birthday_required_hint: 'Tsweetswee tsenya letlha, kgotsa o tobetse Tlola.',
+    crisis_panel_title: 'Ga o nosi — thuso e teng jaanong',
+    crisis_panel_message: 'Dikarabo tsa gago di supa gore o ka tswa o na le megopolo ya go itshenya. Tsweetswee ikgolaganye le nngwe ya dinomoro tse tsa thuso ya mahala, kgotsa o dirise konopo e e kwa tlase go tlhagisa motho yo o go tlhokomelang.',
+    crisis_panel_sadag_desc: 'Mahala · diura tse 24 · dipuo tsotlhe',
+    crisis_panel_emergency_label: 'Ditirelo tsa tshoganetso'
   },
 
   nso: {
@@ -961,7 +985,11 @@ export const LANGUAGES = {
     resources_search_placeholder: 'Nyakišiša didirišwa...',
     resources_no_results: 'Ga go didirišwa tšeo di hwetšwego bakeng sa tsenyo yeo.',
     onboard_birthday_question: 'Letšatši la gago la matswalo ke neng?',
-    onboard_birthday_required_hint: 'Hle tsenya letšatši, goba o kgotle Tlola.'
+    onboard_birthday_required_hint: 'Hle tsenya letšatši, goba o kgotle Tlola.',
+    crisis_panel_title: 'Ga o nosi — thušo e gona gona bjale',
+    crisis_panel_message: 'Dikarabo tša gago di bontšha gore o ka ba o na le dikgopolo tša go itshenya. Hle ikgokaganye le ye nngwe ya dinomoro tše tša thušo ya mahala, goba o diriše konope ka tlase go tsebiša motho yo a go hlokomelago.',
+    crisis_panel_sadag_desc: 'Mahala · diiri tše 24 · maleme ohle',
+    crisis_panel_emergency_label: 'Ditirelo tša tshohlo'
   },
 
   ts: {
@@ -1098,7 +1126,11 @@ export const LANGUAGES = {
     resources_search_placeholder: 'Lavisisa switirho...',
     resources_no_results: 'A ku na switirho leswi kumekeke eka ndzavisiso wolowo.',
     onboard_birthday_question: 'Siku ra wena ro velekiwa i rihi?',
-    onboard_birthday_required_hint: 'Kombela u nghenisa siku, kumbe u khome Tlula.'
+    onboard_birthday_required_hint: 'Kombela u nghenisa siku, kumbe u khome Tlula.',
+    crisis_panel_title: 'A wu yexe — mpfuneto wu kona sweswi',
+    crisis_panel_message: 'Tinhlamulo ta wena ti kombisa leswaku u nga va u ri ni miehleketo ya ku tikhomisa. Kombela u fambisana na xin\'we xa tinhlamba leti ta mpfuneto wa mahala, kumbe u tirhisa nkinombolo lowu ehansi ku xiyisa munhu loyi a khathalelaka wena.',
+    crisis_panel_sadag_desc: 'Mahala · tiawara ta 24 · tindzimi hinkwato',
+    crisis_panel_emergency_label: 'Switirho swa xihatla'
   },
 
   ve: {
@@ -1235,7 +1267,11 @@ export const LANGUAGES = {
     resources_search_placeholder: 'Ṱoḓa zwishumiswa...',
     resources_no_results: 'A hu na zwishumiswa zwo wanalaho kha u ṱoḓa uhu.',
     onboard_birthday_question: 'Ḓuvha ḽaṋu ḽa u bebwa ndi lifhio?',
-    onboard_birthday_required_hint: 'Ni khou humbelwa u ḓadza ḓuvha, kana ni kwate Pfukelani.'
+    onboard_birthday_required_hint: 'Ni khou humbelwa u ḓadza ḓuvha, kana ni kwate Pfukelani.',
+    crisis_panel_title: 'A ni ne na — thuso i hone zwino',
+    crisis_panel_message: 'Phindulo dzaṋu dzi sumela uri ni nga vha na mihumbulo ya u ḓilwaisa. Ni khou humbelwa u fonela nnwe wa heyi minomboro ya thuso ya mahala, kana ni shumise bofho fhasi u ḓivhadza muthu ane a ni kwama.',
+    crisis_panel_sadag_desc: 'Mahala · awara dza 24 · nyambo dzoṱhe',
+    crisis_panel_emergency_label: 'Vhuḓirela ha tshiṱuhu'
   },
 
   ss: {
@@ -1372,7 +1408,11 @@ export const LANGUAGES = {
     resources_search_placeholder: 'Sesha ticinisetfo...',
     resources_no_results: 'Akukho ticinisetfo letitfolakele kulesi sisesho.',
     onboard_birthday_question: 'Lilanga lakho lekutalwa ngutsite?',
-    onboard_birthday_required_hint: 'Sicela ufake lilanga, nobe ucindzete Yeca.'
+    onboard_birthday_required_hint: 'Sicela ufake lilanga, nobe ucindzete Yeca.',
+    crisis_panel_title: 'Awusiwedvwa — lusito lukhona nyalo',
+    crisis_panel_message: 'Timphendvulo takho tikhombisa kutsi ungase ube netimicabanga tekutilimata. Sicela utsintse lelinye lalamanombolo etilusito temahhala, nobe usebentise inkhinobho ngentasi kute wexwayise umuntfu lokunakekelako.',
+    crisis_panel_sadag_desc: 'Mahhala · emahora langu-24 · tonkhe tilwimi',
+    crisis_panel_emergency_label: 'Tinsita tesiphutfumo'
   },
 
   nr: {
@@ -1509,7 +1549,11 @@ export const LANGUAGES = {
     resources_search_placeholder: 'Funa izinto...',
     resources_no_results: 'Akukho izinto ezifunyanwe kilokhu kuzuma.',
     onboard_birthday_question: 'Ilanga lakho lokubelethwa ngilaphi?',
-    onboard_birthday_required_hint: 'Sicela ufake ilanga, namkha uthepha u-Tjhinga.'
+    onboard_birthday_required_hint: 'Sicela ufake ilanga, namkha uthepha u-Tjhinga.',
+    crisis_panel_title: 'Awuwedwa — usizo lukhona khathesi',
+    crisis_panel_message: 'Iimpendulo zakho zibonisa bona ungaba nemicabango yokuzilimaza. Sicela uthintane nenye yalezi zinombolo zosizo zamahhala, namkha usebenzise inkhinobho ngaphasi bona utjengise umuntu okukhathalelako.',
+    crisis_panel_sadag_desc: 'Mahhala · amahola ali-24 · zoke iilimi',
+    crisis_panel_emergency_label: 'Iinsizakalo zesiphangiso'
   },
 
   sw: {
@@ -1647,7 +1691,11 @@ export const LANGUAGES = {
     resources_search_placeholder: 'Tafuta rasilimali...',
     resources_no_results: 'Hakuna rasilimali zilizopatikana kwa utafutaji huo.',
     onboard_birthday_question: 'Siku lako la kuzaliwa ni lini?',
-    onboard_birthday_required_hint: 'Tafadhali ongeza tarehe, au gusa Ruka.'
+    onboard_birthday_required_hint: 'Tafadhali ongeza tarehe, au gusa Ruka.',
+    crisis_panel_title: 'Hauko peke yako — msaada upo sasa hivi',
+    crisis_panel_message: 'Majibu yako yanaonyesha kuwa huenda una mawazo ya kujidhuru. Tafadhali wasiliana na mojawapo ya nambari hizi za msaada bila malipo, au tumia kitufe kilicho chini kumjulisha mtu anayekujali.',
+    crisis_panel_sadag_desc: 'Bila malipo · saa 24 · lugha zote',
+    crisis_panel_emergency_label: 'Huduma za dharura'
   }
 };
 
